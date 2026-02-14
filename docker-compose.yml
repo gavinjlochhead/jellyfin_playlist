@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  jellyfin-smart-playlists:
+    build: .
+    container_name: jellyfin-smart-playlists
+    ports:
+      - "5000:5000"
+    volumes:
+      # Persistent data storage
+      - ./data:/app/data
+      # Optional: Mount .env for initial configuration
+      # - ./.env:/app/.env:ro
+    environment:
+      - TZ=Europe/London
+      # Optional: Override settings via environment variables
+      # - JELLYFIN_SERVER_URL=http://jellyfin:8096
+      # - JELLYFIN_API_KEY=your_api_key_here
+    restart: unless-stopped
+    networks:
+      - jellyfin-network
+
+networks:
+  jellyfin-network:
+    driver: bridge
